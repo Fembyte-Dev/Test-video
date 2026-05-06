@@ -1,0 +1,346 @@
+@scope (.payment-overlay) {
+  :scope {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: oklch(0% 0 0 / 0.4);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s var(--ease-out);
+  }
+
+  :scope.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@scope (.payment) {
+  :scope {
+    position: fixed;
+    inset: 0;
+    z-index: 301;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xl);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s var(--ease-out);
+  }
+
+  :scope.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .payment__modal {
+    inline-size: 100%;
+    max-inline-size: 440px;
+    max-block-size: 90dvh;
+    overflow-y: auto;
+    background: oklch(99% 0.005 var(--hue-neutral));
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl) var(--space-xl);
+    box-shadow: 0 16px 64px oklch(0% 0 0 / 0.15);
+    transform: translateY(20px) scale(0.96);
+    transition: transform 0.35s var(--ease-out);
+
+    @media (prefers-color-scheme: dark) {
+      background: oklch(20% 0.015 var(--hue-neutral));
+      box-shadow: 0 16px 64px oklch(0% 0 0 / 0.5);
+    }
+  }
+
+  :scope.open .payment__modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .payment__card-preview {
+    inline-size: 100%;
+    aspect-ratio: 1.586 / 1;
+    background: linear-gradient(
+      135deg,
+      oklch(65% 0.18 350) 0%,
+      oklch(50% 0.2 330) 50%,
+      oklch(45% 0.22 310) 100%
+    );
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl) var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-block-end: var(--space-xl);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px oklch(50% 0.2 330 / 0.3);
+  }
+
+  .payment__card-preview::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at 20% 30%,
+      oklch(100% 0 0 / 0.15) 0%,
+      transparent 60%
+    );
+    pointer-events: none;
+  }
+
+  .payment__card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    z-index: 1;
+  }
+
+  .payment__card-chip {
+    font-size: 1.5rem;
+    color: oklch(90% 0.02 50);
+    letter-spacing: 0.1em;
+  }
+
+  .payment__card-brand {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+    color: oklch(100% 0 0 / 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .payment__card-number {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: clamp(1rem, 2.5vw, 1.375rem);
+    letter-spacing: 0.15em;
+    color: oklch(100% 0 0 / 0.95);
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 2px oklch(0% 0 0 / 0.2);
+  }
+
+  .payment__card-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    z-index: 1;
+  }
+
+  .payment__card-name {
+    font-size: clamp(0.7rem, 1.5vw, 0.875rem);
+    font-weight: var(--weight-medium);
+    color: oklch(100% 0 0 / 0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .payment__card-expiry {
+    font-size: clamp(0.7rem, 1.5vw, 0.875rem);
+    font-weight: var(--weight-medium);
+    color: oklch(100% 0 0 / 0.8);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .payment__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .payment__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .payment__field span {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .payment__field input {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    padding: var(--space-md);
+    border: 2px solid oklch(0% 0 0 / 0.06);
+    border-radius: var(--radius-md);
+    background: oklch(100% 0 0);
+    color: var(--color-text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+
+    @media (prefers-color-scheme: dark) {
+      background: oklch(15% 0.01 var(--hue-neutral));
+      border-color: oklch(100% 0 0 / 0.08);
+    }
+  }
+
+  .payment__field input::placeholder {
+    color: oklch(0% 0 0 / 0.2);
+
+    @media (prefers-color-scheme: dark) {
+      color: oklch(100% 0 0 / 0.2);
+    }
+  }
+
+  .payment__field input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px oklch(72% 0.15 350 / 0.15);
+  }
+
+  .payment__field input.error {
+    border-color: oklch(55% 0.22 25);
+    box-shadow: 0 0 0 3px oklch(55% 0.22 25 / 0.15);
+  }
+
+  .payment__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  .payment__submit {
+    inline-size: 100%;
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+    color: white;
+    background: var(--color-primary);
+    padding: var(--space-md);
+    border-radius: var(--radius-full);
+    transition: background 0.25s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .payment__submit:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-1px);
+  }
+
+  .payment__submit:active {
+    transform: translateY(0);
+  }
+
+  .payment__submit.loading {
+    pointer-events: none;
+  }
+
+  .payment__submit-text {
+    transition: opacity 0.2s;
+  }
+
+  .payment__submit.loading .payment__submit-text {
+    opacity: 0;
+  }
+
+  .payment__submit-loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .payment__submit.loading .payment__submit-loader {
+    opacity: 1;
+  }
+
+  .payment__submit-loader::after {
+    content: '';
+    inline-size: 22px;
+    block-size: 22px;
+    border: 3px solid oklch(100% 0 0 / 0.3);
+    border-block-start-color: oklch(100% 0 0);
+    border-radius: 50%;
+    animation: paymentSpin 0.7s linear infinite;
+  }
+
+  .payment__back {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    text-align: center;
+    padding: var(--space-sm);
+    border-radius: var(--radius-full);
+    transition: color 0.2s;
+  }
+
+  .payment__back:hover {
+    color: var(--color-text);
+  }
+
+  .payment__success {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-2xl) 0;
+  }
+
+  .payment__success.show {
+    display: flex;
+    animation: successFadeIn 0.5s var(--ease-out) forwards;
+  }
+
+  .payment__success-icon {
+    inline-size: 64px;
+    block-size: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: var(--weight-bold);
+    color: white;
+    background: oklch(60% 0.18 155);
+    border-radius: 50%;
+    margin-block-end: var(--space-lg);
+    animation: successBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .payment__success h3 {
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
+    margin-block-end: var(--space-sm);
+  }
+
+  .payment__success p {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+}
+
+@keyframes paymentSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes successFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes successBounce {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}

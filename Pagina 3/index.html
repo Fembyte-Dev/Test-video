@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Binary Brew — Cafetería kawaii para devs. Optimiza tu energía con nuestros cafés artesanales. Monster Energy Latte, UwU Matcha y más.">
+  <title>The Binary Brew ☕ | Cafetería para Devs</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">☕ The Binary Brew<span> .exe</span></div>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#hero">Inicio</a></li>
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#about">Nosotros</a></li>
+      <li><a href="#footer">Contacto</a></li>
+    </ul>
+
+    <button class="cart-btn" id="cart-btn" aria-label="Abrir carrito">
+      🛒 Carrito
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="floating-emojis" id="floating-emojis"></div>
+    <div class="hero-content">
+      <span class="hero-badge">✨ v2.0 — Ahora con más cafeína</span>
+      <h1>
+        Debuguea tu mañana con
+        <span class="gradient-text">The Binary Brew</span>
+      </h1>
+      <p>
+        Optimiza tu energía con café artesanal hecho para devs.
+        Cada taza es un commit hacia tu mejor versión. ☕💖
+      </p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn-primary">Ver Menú →</a>
+        <a href="#about" class="btn-secondary">Sobre Nosotros</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENÚ ===== -->
+  <section class="section" id="menu">
+    <div class="section-header fade-in">
+      <h2>📋 Nuestro Menú</h2>
+      <p>Cada bebida está optimizada para máximo rendimiento. Elige tu build favorito.</p>
+    </div>
+    <div class="menu-grid" id="menu-grid">
+      <!-- Cards rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ===== ABOUT / FEATURES ===== -->
+  <section class="section" id="about">
+    <div class="section-header fade-in">
+      <h2>💖 ¿Por qué The Binary Brew?</h2>
+      <p>No somos solo café. Somos tu entorno de desarrollo favorito, pero con leche de avena.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-in">
+        <span class="feature-icon">⚡</span>
+        <h3>Alta Disponibilidad</h3>
+        <p>Abiertos 24/7. Tu uptime de cafeína nunca baja del 99.9%.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <span class="feature-icon">🎨</span>
+        <h3>Estética Kawaii</h3>
+        <p>Cada rincón está diseñado para ser tu próximo fondo de pantalla.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <span class="feature-icon">🌱</span>
+        <h3>Café Ético</h3>
+        <p>Granos de comercio justo. Código open-source, café open-heart.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <span class="feature-icon">🔒</span>
+        <h3>WiFi Seguro</h3>
+        <p>Conexión cifrada y rápida. Haz deploy desde nuestra red sin miedo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="footer">
+    <div class="footer-content">
+      <div>
+        <h4>☕ The Binary Brew</h4>
+        <p>Donde cada línea de código sabe mejor con un latte en la mano.</p>
+        <p style="margin-top: 12px;">💖 Hecho con amor y cafeína</p>
+      </div>
+      <div>
+        <h4>Links Rápidos</h4>
+        <a href="#hero">Inicio</a><br>
+        <a href="#menu">Menú</a><br>
+        <a href="#about">Nosotros</a>
+      </div>
+      <div>
+        <h4>Horarios</h4>
+        <p>Lun - Vie: 7:00 — 23:00</p>
+        <p>Sáb - Dom: 8:00 — 00:00</p>
+        <p>Modo Nocturno: 00:00 — 3:00 🌙</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p>📍 Calle Localhost #127.0.0.1</p>
+        <p>📧 hello@binarybrew.dev</p>
+        <p>📱 +1 (404) NOT-FOUND</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 The Binary Brew — All rights reserved. Built with 💖 & ☕</p>
+    </div>
+  </footer>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>🛒 Tu Carrito</h3>
+      <button class="cart-close" id="cart-close" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkout-btn">🚀 Compilar Pedido</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

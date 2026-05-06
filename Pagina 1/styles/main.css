@@ -1,0 +1,19 @@
+@layer reset, base, tokens, components, utilities;
+
+@import "./base/reset.css"       layer(reset);
+@import "./base/elements.css"    layer(base);
+
+@import "./tokens/colors.css"    layer(tokens);
+@import "./tokens/typography.css" layer(tokens);
+@import "./tokens/spacing.css"   layer(tokens);
+@import "./tokens/radius.css"    layer(tokens);
+@import "./tokens/motion.css"    layer(tokens);
+
+@import "./components/header.css" layer(components);
+@import "./components/hero.css"   layer(components);
+@import "./components/menu.css"   layer(components);
+@import "./components/cart.css"   layer(components);
+@import "./components/payment.css" layer(components);
+@import "./components/footer.css" layer(components);
+
+@import "./utilities/helpers.css" layer(utilities);

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Binary Brew — Café para Devs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a href="#" class="header__logo">☕ The Binary Brew</a>
+      <nav class="header__nav">
+        <a href="#menu">Menú</a>
+        <a href="#contact">Contacto</a>
+      </nav>
+      <button class="header__cart" id="cart-toggle" aria-label="Abrir carrito">
+        🛒
+        <span class="header__cart-badge" id="cart-badge" data-count="0">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__content">
+        <span class="hero__pretitle">✦ Café para devs ✦</span>
+        <h1 class="hero__title">
+          <span class="hl">console.log</span>("¡Hola, dev!")
+        </h1>
+        <p class="hero__subtitle">
+          Debuggea tu mañana con el mejor café para programadores.<br>
+          Compila energía, ejecuta sabor.
+        </p>
+        <a href="#menu" class="hero__cta">Ver Menú</a>
+      </div>
+    </section>
+
+    <section class="menu-wrap" id="menu">
+      <div class="menu">
+        <h2 class="menu__heading">⎯ Menú ⎯</h2>
+        <div class="menu__grid" id="menu-grid">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <aside class="cart" id="cart">
+    <div class="cart__header">
+      <h2 class="cart__title">Tu Carrito</h2>
+      <button class="cart__close" id="cart-close" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="cart__items" id="cart-items"></div>
+    <div class="cart__footer">
+      <div class="cart__total">
+        <span>Total</span>
+        <span class="cart__total-value" id="cart-total">$0.00</span>
+      </div>
+      <button class="cart__checkout" id="cart-checkout" disabled>Pagar</button>
+      <button class="cart__clear" id="cart-clear">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <div class="payment-overlay" id="payment-overlay"></div>
+
+  <div class="payment" id="payment">
+    <div class="payment__modal">
+      <div class="payment__card-preview" id="card-preview">
+        <div class="payment__card-top">
+          <span class="payment__card-chip">✦✦</span>
+          <span class="payment__card-brand">Crédito</span>
+        </div>
+        <div class="payment__card-number" id="card-number-display">•••• &nbsp;•••• &nbsp;•••• &nbsp;••••</div>
+        <div class="payment__card-row">
+          <span class="payment__card-name" id="card-name-display">TU NOMBRE</span>
+          <span class="payment__card-expiry" id="card-expiry-display">MM/AA</span>
+        </div>
+      </div>
+
+      <form class="payment__form" id="payment-form">
+        <label class="payment__field">
+          <span>Número de tarjeta</span>
+          <input type="text" id="card-number" maxlength="19" placeholder="1234 5678 9012 3456" inputmode="numeric" autocomplete="cc-number" required>
+        </label>
+        <div class="payment__row">
+          <label class="payment__field">
+            <span>Vencimiento</span>
+            <input type="text" id="card-expiry" maxlength="5" placeholder="MM/AA" inputmode="numeric" autocomplete="cc-exp" required>
+          </label>
+          <label class="payment__field">
+            <span>CVV</span>
+            <input type="text" id="card-cvv" maxlength="4" placeholder="123" inputmode="numeric" autocomplete="cc-csc" required>
+          </label>
+        </div>
+        <label class="payment__field">
+          <span>Titular</span>
+          <input type="text" id="card-name" placeholder="Como aparece en la tarjeta" autocomplete="cc-name" required>
+        </label>
+        <button type="submit" class="payment__submit" id="payment-submit">
+          <span class="payment__submit-text">Pagar <span id="payment-amount">$0.00</span></span>
+          <span class="payment__submit-loader"></span>
+        </button>
+        <button type="button" class="payment__back" id="payment-back">← Volver al carrito</button>
+      </form>
+
+      <div class="payment__success" id="payment-success">
+        <div class="payment__success-icon">✓</div>
+        <h3>¡Pago exitoso!</h3>
+        <p>Tu orden ha sido procesada. Prepara tu terminal ☕</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" id="contact">
+    <p>Hecho con ☕ y 💻 — The Binary Brew</p>
+    <div class="footer__links">
+      <a href="#" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" target="_blank" rel="noopener">Twitter</a>
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <small>&copy; 2026 The Binary Brew. Todos los bugs reservados.</small>
+  </footer>
+
+  <script src="scripts/main.js"></script>
+</body>
+</html>
